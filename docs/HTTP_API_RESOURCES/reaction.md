@@ -12,7 +12,7 @@
 | description | string | reaction descript ion |
 | creation_timestamp | unix timestamp | Timestamp of reaction creation |
 | edit_timestamp | unix timestamp | Timestamp of last reaction edit |
-| author | [user](/HTTP_API_RESOURCES/user.md#user-object) | Reaction author (LARGE) |
+| author | [user](../HTTP_API_RESOURCES/user.md#user-object) | Reaction author (LARGE) |
 
 
 ## Reply Object
@@ -21,7 +21,7 @@
 |-------|------|-------------|
 | id | snowflake | Unique reaction ID | 
 | description | string | Reaction contents |
-| author | [user](/HTTP_API_RESOURCES/user.md#user-object) | Reaction author (ALL) |
+| author | [user](../HTTP_API_RESOURCES/user.md#user-object) | Reaction author (ALL) |
 
 
 ## Create & edit reaction

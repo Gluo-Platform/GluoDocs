@@ -16,8 +16,8 @@ limited to specific permissions.
 |-------|------|-------------|-------|
 | id | snowflake | Unique app ID | ALL |
 | username | string | Appname | ALL |
-| avatar | [Media Access ULR](/media.md#media-access-urls) | The app's avatar | ALL |
-| permissions | bitflags | App [permissions](/permissions.md#general-permissions) | LARGE |
+| avatar | [Media Access ULR](../media.md#media-access-urls) | The app's avatar | ALL |
+| permissions | bitflags | App [permissions](../permissions.md#general-permissions) | LARGE |
 | status | string | The app's status | LARGE |
 | banner | [BannerObject](./user.md#bannerobject) | The app's banner | APP |
 | about | string | The app's about-me | APP |
@@ -48,7 +48,7 @@ limited to specific permissions.
 **`POST`** `/app/create`
 {% endhint %}
 
-Users with the [developer permission](/permissions.md#general-permissions) cna
+Users with the [developer permission](../permissions.md#general-permissions) cna
 own up to 5 apps.
 
 **JSON Params**

@@ -14,8 +14,8 @@ User (non App) is activated, a Premium Object will be created.
 |-------|------|-------------|
 | user_id | snowflake | Unique user ID |
 | active | boolean | Whether this user currently has premium |
-| active_package | bitflags | Currently entitled [premium permissions](/permissions.md#premium-permissions) |
-| package | bitflags | Next entitled [premium permissions](/permissions.md#premium-permissions) |
+| active_package | bitflags | Currently entitled [premium permissions](../permissions.md#premium-permissions) |
+| package | bitflags | Next entitled [premium permissions](../permissions.md#premium-permissions) |
 | shareable_coins | integer | Amount of shareable Gluo coins |
 | unshareable_coins | integer | Amount of unshareable Gluo coins |
 | next_payment_timestamp | unix timestamp | Timestamp of last premium edit |

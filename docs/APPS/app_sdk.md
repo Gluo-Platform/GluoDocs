@@ -24,8 +24,8 @@ const sdk = new AppSDK();
 
 ## Flow
 
-Posts [Post](/HTTP_API_RESOURCES/post.md) are served to users through our API. 
-Apps can create posts with [App Instances](/HTTP_API_RESOURCES/post.md#app-instance) 
+Posts [Post](../HTTP_API_RESOURCES/post.md) are served to users through our API. 
+Apps can create posts with [App Instances](../HTTP_API_RESOURCES/post.md#app-instance) 
 which are treated as regular posts by the backend. When a post with an 
 `app_url` comes into view for a user, a [MOUNT](#events) event will be emitted. 
 If this is the first time your instance is loaded, it will be preceded by an 

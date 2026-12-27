@@ -121,7 +121,7 @@ Deletes the feed if the User owns it.
 **`GET`** `/feed/{feed.id}/posts`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [post](./post.md#post-object). Sends two [WebSocket Events](../WEBSOCKET_API/overview.md#posts) with post statistics.
 
 
@@ -131,5 +131,5 @@ Returns a [paginated](/README.md#gluo-api-reference) list of
 **`GET`** `/group/{feed.id}/posts`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [post](./post.md#post-object). Sends two [WebSocket Events](../WEBSOCKET_API/overview.md#posts) with post statistics.

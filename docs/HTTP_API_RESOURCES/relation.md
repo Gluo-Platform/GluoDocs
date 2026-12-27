@@ -40,7 +40,7 @@ Remove given user as friend.
 **`GET`** `/user/relations/requests`
 {% endhint %}
 
-Returns a [paginated](/README.md#http-api) list of 
+Returns a [paginated](../README.md#http-api) list of 
 [LARGE User](./user.md#user-object) objects.
 
 
@@ -74,7 +74,7 @@ Either `accept` or `reject` the friend request of the specified user.
 **`GET`** `/user/relations/friends`
 {% endhint %}
 
-Returns a [paginated](/README.md#http-api) list of 
+Returns a [paginated](../README.md#http-api) list of 
 [LARGE User](./user.md#user-object) objects.
 
 
@@ -101,7 +101,7 @@ removing it (unfollowing them).
 **`GET`** `/user/relations/followers`
 {% endhint %}
 
-Returns a [paginated](/README.md#http-api) list of 
+Returns a [paginated](../README.md#http-api) list of 
 [LARGE User](./user.md#user-object) objects.
 
 
@@ -111,7 +111,7 @@ Returns a [paginated](/README.md#http-api) list of
 **`GET`** `/user/relations/following`
 {% endhint %}
 
-Returns a [paginated](/README.md#http-api) list of 
+Returns a [paginated](../README.md#http-api) list of 
 [LARGE User](./user.md#user-object) objects.
 
 
@@ -139,5 +139,5 @@ Toggle whether the requesting user blocked the client.
 **`GET`** `/user/relations/blocked`
 {% endhint %}
 
-Returns a [paginated](/README.md#http-api) list of 
+Returns a [paginated](../README.md#http-api) list of 
 [LARGE User](./user.md#user-object) objects.

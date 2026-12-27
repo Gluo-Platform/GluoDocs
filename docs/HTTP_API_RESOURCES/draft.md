@@ -51,7 +51,7 @@ Drafts are unfinished, unuploaded posts.
 **`GET`** `/drafts`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [draft](#draft-object) objects.
 
 

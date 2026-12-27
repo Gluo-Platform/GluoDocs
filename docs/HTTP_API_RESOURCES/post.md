@@ -9,7 +9,7 @@
 | description | string | post descript ion |
 | creation_timestamp | unix timestamp | Timestamp of post creation |
 | edit_timestamp | unix timestamp | Timestamp of last post edit |
-| author | [user](/HTTP_API_RESOURCES/user.md#user-object) | Post author (LARGE) |
+| author | [user](../HTTP_API_RESOURCES/user.md#user-object) | Post author (LARGE) |
 | embed | [EmbedObject](#embed-object)? | Post embed |
 | media | [MediaObject](#media-object) list | List of media if any |
 | poll | [ChoiceObject](#choice-object) list | List of choices if any |
@@ -24,7 +24,7 @@
 | id | snowflake | Unique post ID | 
 | description | string | Post or reaction contents |
 | thumbnail | [MediaObject]()? | Optional embed thumbnail |
-| author | [user](/HTTP_API_RESOURCES/user.md#user-object) | Post author (ALL) |
+| author | [user](../HTTP_API_RESOURCES/user.md#user-object) | Post author (ALL) |
 
 
 ### Media Object

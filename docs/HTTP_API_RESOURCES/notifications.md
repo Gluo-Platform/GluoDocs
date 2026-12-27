@@ -33,7 +33,7 @@
 {% endhint %}
 
 Could either be `all`, `unread` or `important`. Returns a 
-[paginated](/README.md#gluo-api-reference) list of 
+[paginated](../README.md#gluo-api-reference) list of 
 [notification](#notification-object) objects.
 
 

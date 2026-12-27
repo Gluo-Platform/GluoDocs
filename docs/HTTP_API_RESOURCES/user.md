@@ -18,8 +18,8 @@ limited to specific permissions.
 |-------|------|-------------|-------|
 | id | snowflake | Unique user ID | ALL |
 | username | string | Unique username (1-30 characters) | ALL |
-| avatar | [Media Access ULR](/media.md#media-access-urls) | The user's avatar | ALL |
-| permissions | bitflags | User [permissions](/permissions.md#general-permissions) | LARGE |
+| avatar | [Media Access ULR](../media.md#media-access-urls) | The user's avatar | ALL |
+| permissions | bitflags | User [permissions](../permissions.md#general-permissions) | LARGE |
 | status | string | The user's status | LARGE |
 | banner | [BannerObject](#bannerobject) | The user's banner | USER |
 | about | string | The user's about-me | USER |
@@ -87,7 +87,7 @@ limited to specific permissions.
 
 Returns the [user](user.md#user-object) object for the Authenticated client. 
 Add the `?relation=true` parameter to receive a 
-[WebSocket Event](/WEBSOCKET_API/events.md#0002-userrelation) with 
+[WebSocket Event](../WEBSOCKET_API/events.md#0002-userrelation) with 
 the relation status of the requesting and requested user.
 
 
@@ -105,7 +105,7 @@ the relation status of the requesting and requested user.
 
 Returns the [user](user.md#user-object) object for a given user.
 Add the `?relation=true` parameter to receive a 
-[WebSocket Event](/WEBSOCKET_API/events.md#0002-userrelation) with 
+[WebSocket Event](../WEBSOCKET_API/events.md#0002-userrelation) with 
 the relation status of the requesting and requested user.
 
 
@@ -115,7 +115,7 @@ the relation status of the requesting and requested user.
 **`GET`** `/user/bookmarks/`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [post](./post.md#post-object) objects.
 
 
@@ -125,7 +125,7 @@ Returns a [paginated](/README.md#gluo-api-reference) list of
 **`GET`** `/user/archive/`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [post](./post.md#post-object) objects.
 
 
@@ -135,7 +135,7 @@ Returns a [paginated](/README.md#gluo-api-reference) list of
 **`GET`** `/user/{user.id}/posts`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [post](./post.md#post-object) objects.
 
 
@@ -145,7 +145,7 @@ Returns a [paginated](/README.md#gluo-api-reference) list of
 **`GET`** `/user/{user.id}/media`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [user media]() objects.
 
 
@@ -155,7 +155,7 @@ Returns a [paginated](/README.md#gluo-api-reference) list of
 **`GET`** `/user/{user.id}/reactions`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [user media]() objects. Unless the visited user is also the requesting user,
 this will not include any reactions placed under posts of private authors.
 
@@ -179,5 +179,5 @@ this will not include any reactions placed under posts of private authors.
 **`GET`** `/user/{user.id}/apps`
 {% endhint %}
 
-Returns a [paginated](/README.md#gluo-api-reference) list of 
+Returns a [paginated](../README.md#gluo-api-reference) list of 
 [App](./app.md#app-object) objects.

@@ -125,7 +125,7 @@ retreiving media, read more [here](./media.md#uploading-media)
 ## App SDK
 
 App clients are a special type of client that can attach 
-[App Instances](/HTTP_API_RESOURCES/post.md#app-instance) to 
+[App Instances](./HTTP_API_RESOURCES/post.md#app-instance) to 
 posts, or create regular posts by a 3rd party through our API. Learn more about
-Apps [here](/HTTP_API_RESOURCES/app.md) and how to work with App Instances 
-[here](/APP_SDK/overview.md).
+Apps [here](./HTTP_API_RESOURCES/app.md) and how to work with App Instances 
+[here](./APPS/README.md).

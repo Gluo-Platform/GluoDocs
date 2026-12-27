@@ -7,7 +7,7 @@ For more elaborate applications, a backend is necessary.
 
 It is normal that you do not want everyone to be able to make a request. For 
 that you can use the `key` provided by 
-[App Instances](/docs/HTTP_API_RESOURCES/post.md#app-instance) as 
+[App Instances](../HTTP_API_RESOURCES/post.md#app-instance) as 
 authorization. This is some core data, signed by the API. Using this public key
 
 ```shell
