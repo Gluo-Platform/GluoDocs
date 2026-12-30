@@ -1,13 +1,14 @@
 # Auth
 
-All related to the authentication of [Users](user.md#user). Bot/app clients do not use user refresh sessions, they authenticate differently.
+All related to the authentication of [Users](user.md#user). Bot/app clients
+do not use user refresh sessions, they authenticate differently.
 
 
 ## Token & Session Model
 
 * **Access token:** 15 minutes bearer token. Sent in `Authorization: Bearer <access_token>`.
 * **Refresh token:** Rotating session token (with 30-day session ceiling).
-  * **Web clients:** Set in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie (`refresh_token`, scoped to `/auth`).
+  * **Web clients:** Set in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie (`refresh_token`, scoped to `/auth`).
   * **Native clients (`X-Client-Platform: native`):** Returned in responses and sent in request bodies so apps can store it in OS secure storage.
 
 
@@ -17,7 +18,16 @@ All related to the authentication of [Users](user.md#user). Bot/app clients do n
 **`POST`** `/auth/register`
 {% endhint %}
 
-Requires backend authorization. Creates a new user object and sends an email-verification message.
+Creates a new user object and sends an email-verification message. Email 
+addresses or the email provider may be blacklisted, in both cases creation will
+fail with code 4007.
+
+Besides strict ratelimits this endpoint also has cooldowns. Every time a 
+request leads to an error, the IP address and possible used email will receive
+increasingly longer timeouts. 
+
+This endpoint also requires a cloudflare turnstile client-side token which will
+be validated on the server.
 
 **JSON Parameters**
 | field | type | description |
@@ -26,6 +36,7 @@ Requires backend authorization. Creates a new user object and sends an email-ver
 | email | string(1:128) | Unique email address |
 | password | string(8:128) | User password |
 | referral? | string(10:10) | Referral ID used to register |
+| token | string(1:128) | Cloudflare turnstile token |
 
 
 ## Activate
@@ -34,7 +45,8 @@ Requires backend authorization. Creates a new user object and sends an email-ver
 **`POST`** `/auth/activate`
 {% endhint %}
 
-Requires backend authorization. Activates a newly created user account with a token sent via email and starts an authenticated session.
+Activates a newly created user account with a token sent via email and starts 
+an authenticated session.
 
 **JSON Parameters**
 | field | type | description |
@@ -70,12 +82,19 @@ Requires backend authorization. Activates a newly created user account with a to
 **`POST`** `/auth/email/resend`
 {% endhint %}
 
-Requires backend authorization. Resends the activation email if the account exists and is unverified. Rate limits apply.
+Resends the activation email if the account exists and is unverified. Rate 
+limits apply. Anti-enumeration applies to this endpoint, for that reason even 
+upon failure, a success response is returned. Only one request should be made 
+per 60 seconds.
+
+This endpoint also requires a cloudflare turnstile client-side token which will
+be validated on the server.
 
 **JSON Parameters**
 | field | type | description |
 |-------|------|-------------|
 | email | string(1:128) | Email address of user |
+| token | string(1:128) | Cloudflare turnstile token |
 
 
 ## Request password reset
@@ -84,12 +103,18 @@ Requires backend authorization. Resends the activation email if the account exis
 **`POST`** `/auth/password/reset`
 {% endhint %}
 
-Requires backend authorization. Sends a reset password email under strict rate limits.
+Sends a reset password email under strict rate limits. Anti-enumeration applies 
+to this endpoint, for that reason even upon failure, a success response is 
+returned.
+
+This endpoint also requires a cloudflare turnstile client-side token which will
+be validated on the server.
 
 **JSON Parameters**
 | field | type | description |
 |-------|------|-------------|
 | email | string(1:128) | Email address of user |
+| token | string(1:128) | Cloudflare turnstile token |
 
 
 ## Confirm & Change password Reset
@@ -98,7 +123,8 @@ Requires backend authorization. Sends a reset password email under strict rate l
 **`POST`** `/auth/password/change`
 {% endhint %}
 
-Requires backend authorization. Updates the user's password, revokes all existing sessions for that user, and issues a fresh session token pair.
+Updates the user's password, revokes all existing sessions for that user, and 
+issues a fresh session token pair.
 
 **JSON Parameters**
 | field | type | description |
@@ -123,7 +149,10 @@ Requires backend authorization. Updates the user's password, revokes all existin
 **`POST`** `/auth/login`
 {% endhint %}
 
-No authorization header required. Rate limits apply. Trade a password and identifier for a short-lived access token and starts a rotating refresh session (cookie for web, JSON for native).
+Rate limits apply. Trade a password and identifier for a short-lived access 
+token and starts a rotating refresh session (cookie for web, JSON for native). 
+Extended sessions last for 90 days opposed to the default of 14. Unverified 
+accounts trying to log in will be hit with error code 4013.
 
 **JSON Parameters**
 
@@ -131,7 +160,7 @@ No authorization header required. Rate limits apply. Trade a password and identi
 |-------|------|-------------|
 | identifier | string(1:128) | Username or email address |
 | password | string(8:128) | Associated password |
-| persist? | boolean | Session persistence flag (false by default) |
+| extended? | boolean | Extended session flag (false by default) |
 
 **Response (Web)**
 
@@ -152,7 +181,7 @@ No authorization header required. Rate limits apply. Trade a password and identi
   "token_type": "bearer",
   "expires_at": "2026-12-27T17:11:00+00:00",
   "refresh_token": "rt_...",
-  "refresh_expires_at": "2026-01-26T16:56:00+00:00"
+  "refresh_expires_at": "2027-01-26T16:56:00+00:00"
 }
 
 ```
@@ -163,7 +192,14 @@ No authorization header required. Rate limits apply. Trade a password and identi
 **`POST`** `/auth/refresh`
 {% endhint %}
 
-Rotates the current refresh token and returns a new access token (and a new refresh token for native clients). Web clients must send credentials (`credentials: "include"`) so the `HttpOnly` cookie is included. Reusing an already-rotated refresh token outside the grace window revokes the entire session family and returns `401`.
+Rotates the current refresh token and returns a new access token (and a new 
+refresh token for native clients). Web clients must send credentials 
+(`credentials: "include"`) so the `HttpOnly` cookie is included. 
+
+Upon failure the endpoint will return a 401 error response with the message 
+detailing the specific reason of failure. This can be one of "invalid", 
+"expired" and "reuse_detected". In the case of "reuse_detected" or "expired" 
+the session is revoked. If the client is disabled all sessions are revoked.
 
 **JSON Parameters (Native only, if not using cookie)**
 

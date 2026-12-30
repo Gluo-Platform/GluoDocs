@@ -7,11 +7,28 @@ or limited to internal use only. All generally available endpoints are listed
 
 **Base url**
 ```shell
-https://api.gluo.xyz/
+https://gluo.xyz/api/<version>
 ```
 
 
+## API Versioning
+
+We expose different versions of our API for backwards compatibility reasons. 
+Older versions will always depricate after some time and it is your 
+responsibility to keep your systems up to date. You must specify which version
+you are using in the request path like `https://gluo.xyz/api/v1`.
+
+**API Versions**
+
+| Version | Status |
+|---------|--------|
+| 1       | Available |
+
+
 ## Error messages
+
+The root key `error` is one of "Authorization error", "Validation error", 
+"Parameter error", "State error", "Ratelimit" or "Internal Server Error".
 
 **Field error**
 ```json
@@ -40,9 +57,9 @@ https://api.gluo.xyz/
 }
 ```
 
-_REMOVE: I am currently still in the process of migrating error messages, so 
-you might run into an error of a different format, in that case report this to
-me so I can fix it rather than introducing support for it._
+_REMOVE: Assume the above format under all conditions, when errors returned by
+certain endpoints do not follow format that is a bug on the API SIDE. Report 
+this it can be fixed._
 
 
 ## Authentication
@@ -50,7 +67,7 @@ me so I can fix it rather than introducing support for it._
 Authenticating with the Gluo API can be done in two ways:
 
 1. Using a User token gained by a login request 
-2. Using a App token avaible through our [developer program](https://www.gluo.xyz/developers)
+2. Using a App token avaible through our [developer program](https://gluo.xyz/developers)
 
 **Example User Authorization Header**
 ```shell
@@ -85,7 +102,8 @@ Clients must provide a valid `Content-Type` header. Gluo will only accept
 
 **Rate limiting**
 
-_TODO_
+Ratelimiting applies to all endpoints. Standard ratelimit headers are present
+to all respones. Read more [here](./ratelimits.md).
 
 **Pagination**
 
