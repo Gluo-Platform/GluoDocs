@@ -2,7 +2,7 @@
 
 **Base Url**
 ```shell
-wss://api.gluo.xyz/socketio.io/
+wss://api.gluo.xyz/socket.io/
 ```
 
 ## Initiate Connection

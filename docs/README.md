@@ -7,7 +7,7 @@ or limited to internal use only. All generally available endpoints are listed
 
 **Base url**
 ```shell
-https://gluo.xyz/api/<version>
+https://gluo.xyz/api
 ```
 
 
@@ -16,7 +16,9 @@ https://gluo.xyz/api/<version>
 We expose different versions of our API for backwards compatibility reasons. 
 Older versions will always depricate after some time and it is your 
 responsibility to keep your systems up to date. You must specify which version
-you are using in the request path like `https://gluo.xyz/api/v1`.
+you are using in the request path like `https://gluo.xyz/api/v1`. All auth 
+endpoints are exempted from the versioning scheme and live directly under 
+`https://gluo.xyz/api/auth`.
 
 **API Versions**
 

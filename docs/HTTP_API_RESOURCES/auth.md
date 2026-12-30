@@ -3,6 +3,13 @@
 All related to the authentication of [Users](user.md#user). Bot/app clients
 do not use user refresh sessions, they authenticate differently.
 
+All endpoints listed on this page are <u>not</u> prefixed by an API version.
+Base url
+
+```bash
+https://gluo.xyz/api/
+```
+
 
 ## Token & Session Model
 
