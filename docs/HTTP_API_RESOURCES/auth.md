@@ -13,10 +13,14 @@ https://gluo.xyz/api/
 
 ## Token & Session Model
 
-* **Access token:** 15 minutes bearer token. Sent in `Authorization: Bearer <access_token>`.
-* **Refresh token:** Rotating session token (with 30-day session ceiling).
-  * **Web clients:** Set in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie (`refresh_token`, scoped to `/auth`).
-  * **Native clients (`X-Client-Platform: native`):** Returned in responses and sent in request bodies so apps can store it in OS secure storage.
+* **Access token:** 15 minutes bearer token. Sent in 
+`Authorization: Bearer <access_token>`.
+* **Refresh token:** Rotating session token.
+  * **Web clients:** Set in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie 
+  (`refresh_token`, scoped to `/auth`). A same origin (https://gluo.xyz) only 
+  CORS policy is also in place.
+  * **Native clients (`X-Client-Platform: native`):** Returned in responses and 
+  sent in request bodies so apps can store it in OS secure storage.
 
 
 ## Register - Create user
@@ -36,6 +40,9 @@ increasingly longer timeouts.
 This endpoint also requires a cloudflare turnstile client-side token which will
 be validated on the server.
 
+Upon successfull registration an email will be sent, it will contain the link
+`https://gluo.xyz/activate/<token>`.
+
 **JSON Parameters**
 | field | type | description |
 |-------|------|-------------|
@@ -43,7 +50,11 @@ be validated on the server.
 | email | string(1:128) | Unique email address |
 | password | string(8:128) | User password |
 | referral? | string(10:10) | Referral ID used to register |
-| token | string(1:128) | Cloudflare turnstile token |
+| token | string(1:2048) | Cloudflare turnstile token |
+
+**Response**
+
+Returns a success message with status code 2001.
 
 
 ## Activate
@@ -97,11 +108,16 @@ per 60 seconds.
 This endpoint also requires a cloudflare turnstile client-side token which will
 be validated on the server.
 
+When succesful an email will be sent, it will contain the link
+`https://gluo.xyz/activate/<token>`.
+
 **JSON Parameters**
 | field | type | description |
 |-------|------|-------------|
 | email | string(1:128) | Email address of user |
-| token | string(1:128) | Cloudflare turnstile token |
+| token | string(1:2048) | Cloudflare turnstile token |
+
+Returns a success message with status code 2001.
 
 
 ## Request password reset
@@ -112,7 +128,8 @@ be validated on the server.
 
 Sends a reset password email under strict rate limits. Anti-enumeration applies 
 to this endpoint, for that reason even upon failure, a success response is 
-returned.
+returned. The email will contain the link 
+`https://gluo.xyz/password/change/<token>`.
 
 This endpoint also requires a cloudflare turnstile client-side token which will
 be validated on the server.
@@ -121,7 +138,9 @@ be validated on the server.
 | field | type | description |
 |-------|------|-------------|
 | email | string(1:128) | Email address of user |
-| token | string(1:128) | Cloudflare turnstile token |
+| token | string(1:2048) | Cloudflare turnstile token |
+
+Returns a success message with status code 2002.
 
 
 ## Confirm & Change password Reset
@@ -203,10 +222,11 @@ Rotates the current refresh token and returns a new access token (and a new
 refresh token for native clients). Web clients must send credentials 
 (`credentials: "include"`) so the `HttpOnly` cookie is included. 
 
-Upon failure the endpoint will return a 401 error response with the message 
-detailing the specific reason of failure. This can be one of "invalid", 
-"expired" and "reuse_detected". In the case of "reuse_detected" or "expired" 
-the session is revoked. If the client is disabled all sessions are revoked.
+Upon failure the endpoint will return a 401 general error response, code 4024, 
+with the message detailing the specific reason of failure. This can be one of 
+"invalid", "expired" and "reuse_detected". In the case of "reuse_detected" or 
+"expired" the session is revoked. If the client is disabled all sessions are 
+revoked.
 
 **JSON Parameters (Native only, if not using cookie)**
 
@@ -241,12 +261,8 @@ Revokes the current session (if a valid refresh cookie or body token is present)
 
 **Response**
 
-```json
-{
-  "ok": true
-}
+Returns no content (204) upon success.
 
-```
 
 ## Logout all sessions
 
@@ -258,8 +274,4 @@ Requires user authorization. Revokes all active sessions for the authenticated u
 
 **Response**
 
-```json
-{
-  "ok": true
-}
-```
+Returns no content (204) upon success.

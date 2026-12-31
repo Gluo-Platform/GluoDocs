@@ -122,7 +122,7 @@ Deletes the feed if the User owns it.
 {% endhint %}
 
 Returns a [paginated](../README.md#gluo-api-reference) list of 
-[post](./post.md#post-object). Sends two [WebSocket Events](../WEBSOCKET_API/overview.md#posts) with post statistics.
+[post](./post.md#post-object). Sends two [WebSocket Events](../WEBSOCKET_API/README.md#posts) with post statistics.
 
 
 ## Get group feed posts
@@ -132,4 +132,4 @@ Returns a [paginated](../README.md#gluo-api-reference) list of
 {% endhint %}
 
 Returns a [paginated](../README.md#gluo-api-reference) list of 
-[post](./post.md#post-object). Sends two [WebSocket Events](../WEBSOCKET_API/overview.md#posts) with post statistics.
+[post](./post.md#post-object). Sends two [WebSocket Events](../WEBSOCKET_API/README.md#posts) with post statistics.

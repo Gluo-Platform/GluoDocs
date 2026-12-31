@@ -29,13 +29,13 @@ endpoints are exempted from the versioning scheme and live directly under
 
 ## Error messages
 
-The root key `error` is one of "Authorization error", "Validation error", 
-"Parameter error", "State error", "Ratelimit" or "Internal Server Error".
+The root key `error` is one of "Authorization Error", "Validation Error", 
+"Parameter Error", "State Error", "Ratelimit" or "Internal Server Error".
 
 **Field error**
 ```json
 {
-    "error": "Validation Failed",
+    "error": "Validation error",
     "details": [
         {
             "field": "email_address",
@@ -62,6 +62,18 @@ The root key `error` is one of "Authorization error", "Validation error",
 _REMOVE: Assume the above format under all conditions, when errors returned by
 certain endpoints do not follow format that is a bug on the API SIDE. Report 
 this it can be fixed._
+
+
+## Success messages
+
+Generally success messages (static responses) are structured as follows.
+
+```json
+{
+    "message": "Verification email has been sent.",
+    "code": 2001
+}
+```
 
 
 ## Authentication
@@ -125,7 +137,8 @@ pages are structured as follows.
 
 The WebSocket API is used for mainting consistent state between client and 
 server. This is used for receiving real-time events that the client can track
-to update local state. For opening a WebSocket connection read more [here](./WEBSOCKET_API/overview.md).
+to update local state. For opening a WebSocket connection read more 
+[here](./WEBSOCKET_API/README.md).
 
 
 ## Media
