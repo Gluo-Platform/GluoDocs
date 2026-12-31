@@ -17,7 +17,7 @@ https://gluo.xyz/api/
 `Authorization: Bearer <access_token>`.
 * **Refresh token:** Rotating session token.
   * **Web clients:** Set in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie 
-  (`refresh_token`, scoped to `/auth`). A same origin (https://gluo.xyz) only 
+  (`refresh_token`, scoped to `/api/auth`). A same origin (https://gluo.xyz) only 
   CORS policy is also in place.
   * **Native clients (`X-Client-Platform: native`):** Returned in responses and 
   sent in request bodies so apps can store it in OS secure storage.
@@ -49,6 +49,7 @@ Upon successfull registration an email will be sent, it will contain the link
 | username | string(1:30) | Unique username |
 | email | string(1:128) | Unique email address |
 | password | string(8:128) | User password |
+| timezone | string(1:64) | IANA Timezone string |
 | referral? | string(10:10) | Referral ID used to register |
 | token | string(1:2048) | Cloudflare turnstile token |
 

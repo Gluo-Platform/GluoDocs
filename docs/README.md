@@ -35,7 +35,7 @@ The root key `error` is one of "Authorization Error", "Validation Error",
 **Field error**
 ```json
 {
-    "error": "Validation error",
+    "error": "Validation Error",
     "details": [
         {
             "field": "email_address",
@@ -49,7 +49,7 @@ The root key `error` is one of "Authorization Error", "Validation Error",
 **General error**
 ```json
 {
-    "error": "Validation Failed",
+    "error": "Validation Error",
     "details": [
         {
             "message": "No body was provided",
