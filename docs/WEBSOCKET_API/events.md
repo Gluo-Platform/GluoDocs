@@ -1,23 +1,28 @@
 # Events
 
-The events emitted and received by our WebSocket API do not use a sensical 
-namingconvention. While all events do have a name, they are only used for 
-referencing and not recognised by the API.
+All events described here are sent by the server, referred to as **Receive
+events**. There are no **Send events**, events sent by the connected client. 
+
+All responses follow the general format defined [earlier](./README.md#received-events).
 
 
-## Server Events
-
-These are sent by the server to the client.
-
-
-### 0001 Hello
+## HELLO
 
 Upon establishing a successfull connection.
 
+**Response**
 
-### 0002 User Relation
+```json
+{
+    "op": 1
+}
+```
 
-Send when the `?relation=true` parameter is appended when fetching a user.
+
+## USER:REL
+
+Send when the `?relation=true` parameter is appended when fetching a user. 
+Returns uncached relation information.
 
 | field | type | description |
 |-------|------|-------------|
@@ -27,9 +32,10 @@ Send when the `?relation=true` parameter is appended when fetching a user.
 | req_f | boolean | Requested to friend user |
 
 
-### 0003 Single Post Statistics
+## POST:STAT:SINGLE
 
 Send when the `?statistics=true` parameter is appended when fetching a post.
+Returns uncached post information.
 
 | field | type | description |
 |-------|------|-------------|
@@ -44,8 +50,8 @@ Send when the `?statistics=true` parameter is appended when fetching a post.
 | bkd | boolean | Bookmarked the post |
 
 
-### 0004 Multiple Post Statistics
+## POST:STAT:MULTIPLE
 
-This event is always advanced by two 
-[0003 (Single Post Statistics)](#0003-single-post-statistics) events. This 
-event contains the rest of the posts on that same page. (Same structure as 0003)
+This event is always advanced by two [POST:STAT:SINGLE](#poststatsingle) 
+events. This event contains the rest of the posts on that same page as a list. 
+The list entries are the same as for a single post statistic [response](#poststatsingle).

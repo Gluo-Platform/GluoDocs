@@ -1,7 +1,8 @@
 # Media
 
 Media in Gluo is stored on a separate CDN. Access to the resources can only be
-done with signed access-urls.
+done with signed access-urls. Only `https://gluo.xyz` is allowed as origin, no
+credentials and only the Authentication and Content-Type headers.
 
 **Base url**
 ```shell
@@ -38,19 +39,19 @@ has limited uses, depending on what you are uploading.
 **For posts & drafts**
 
 {% hint icon="code" style="success" %}
-**`GET`** `https://api.gluo.xyz/post/media-signature`
+**`GET`** `https://gluo.xyz/api/v1/post/media-signature`
 {% endhint %}
 
 **For Avatars & Banners**
 
 {% hint icon="code" style="success" %}
-**`GET`** `https://api.gluo.xyz/client/settings/media-signature`
+**`GET`** `https://gluo.xyz/api/v1/client/settings/media-signature`
 {% endhint %}
 
 **For Group Feed Icons**
 
 {% hint icon="code" style="success" %}
-**`GET`** `https://api.gluo.xyz/feed/media-signature`
+**`GET`** `https://gluo.xyz/api/v1/feed/media-signature`
 {% endhint %}
 
 The responses for all these requests are structured the same. The values of the
@@ -59,7 +60,7 @@ data object depend on the request.
 ```json
 {
     "data": {
-        "id": 7494123429654695936,
+        "id": "7494123429654695936",
         "max": 10,
         "size": 50,
         "time": 1787130308.785774,
@@ -104,6 +105,11 @@ the [Media signature](#media-signatures) endpoints.
 This will return a status and a name. This name is important as it is what you
 will pass to the API when it requires media.
 
+**Response**
+
 ```json
-{"json": "TODO"}
+{
+    "status": "processing",
+    "name": "7494123429654699414",
+}
 ```

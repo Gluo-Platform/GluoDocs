@@ -166,6 +166,8 @@ this will not include any reactions placed under posts of private authors.
 **`GET`** `/user/{user.id}/streak`
 {% endhint %}
 
+_Still TODO because this is still in development_
+
 ```json
 {
     "todo": "example"

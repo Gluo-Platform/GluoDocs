@@ -252,7 +252,8 @@ revoked.
 **`POST`** `/auth/logout`
 {% endhint %}
 
-Revokes the current session (if a valid refresh cookie or body token is present) and clears the refresh cookie.
+Revokes the current session (if a valid refresh cookie or token is present) and
+clears the refresh cookie. Also closes the socket connection.
 
 **JSON Parameters (Native only, optional)**
 
@@ -271,7 +272,9 @@ Returns no content (204) upon success.
 **`POST`** `/auth/logout-all`
 {% endhint %}
 
-Requires user authorization. Revokes all active sessions for the authenticated user and clears the refresh cookie.
+Requires user authorization. Revokes all active sessions for the authenticated 
+user and clears the refresh cookie. Also closes all open socket connections for
+this client.
 
 **Response**
 

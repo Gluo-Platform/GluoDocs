@@ -5,6 +5,8 @@ easier. If your app is dependant on server-side logic, we do not have any
 installable libraries or packages for that. We however have code snippets and 
 examples [here](todo).
 
+_This page is still under construction as we shape the APP Development experience on Gluo_
+
 
 ## Install the SDK
 

@@ -13,11 +13,11 @@ https://gluo.xyz/api
 
 ## API Versioning
 
-We expose different versions of our API for backwards compatibility reasons. 
-Older versions will always depricate after some time and it is your 
-responsibility to keep your systems up to date. You must specify which version
-you are using in the request path like `https://gluo.xyz/api/v1`. All auth 
-endpoints are exempted from the versioning scheme and live directly under 
+We expose different versions of our API for backwards compatibility. Older 
+versions will eventually depricate. It is your responsibility to keep your 
+systems running when that happens. You must specify which version you are using 
+in the request path like `https://gluo.xyz/api/v1`. All auth endpoints are do
+not follow the versioning scheme and are available directly under 
 `https://gluo.xyz/api/auth`.
 
 **API Versions**
